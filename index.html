@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English ⇄ Dagaare AI Translator with Audio</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Free English to Dagaare and Dagaare to English AI translator with Dagaare text-to-speech audio, a special-character keyboard, and community translation suggestions.">
+  <meta name="theme-color" content="#0e0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1 class="title">Dagaare Translate</h1>
+
+    <!-- ============ TEXT TAB ============ -->
+    <section id="tab-text" class="tab active">
+      <div class="lang-row">
+        <div class="lang-card"><span id="srcLabel" class="lang-name">English</span><span id="srcSub" class="lang-sub"></span></div>
+        <button id="swapBtn" class="swap-card" type="button" aria-label="Swap languages">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 20 4-4-4-4"/><path d="M21 16H8"/></svg>
+        </button>
+        <div class="lang-card"><span id="tgtLabel" class="lang-name">Dagaare</span><span id="tgtSub" class="lang-sub">Central</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span id="inLabel" class="card-label">English</span>
+          <button id="listenInBtn" class="icon" type="button" aria-label="Listen to input">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+          </button>
+        </div>
+        <textarea id="inputText" placeholder="Type an English word" maxlength="1000" lang="en" rows="4"></textarea>
+        <div class="keyboard" id="keyboard" aria-label="Dagaare character keyboard">
+          <button type="button" class="key" data-char="ɛ">ɛ</button>
+          <button type="button" class="key" data-char="ɔ">ɔ</button>
+          <button type="button" class="key" data-char="ɩ">ɩ</button>
+          <button type="button" class="key" data-char="ʊ">ʊ</button>
+          <button type="button" class="key" data-char="ŋ">ŋ</button>
+          <button type="button" class="key" data-char="Ɛ">Ɛ</button>
+          <button type="button" class="key" data-char="Ɔ">Ɔ</button>
+          <button type="button" class="key" data-char="Ã">Ã</button>
+          <button type="button" class="key" data-char="ã">ã</button>
+          <button type="button" class="key" data-char="Ẽ">Ẽ</button>
+          <button type="button" class="key" data-char="ẽ">ẽ</button>
+          <button type="button" class="key" data-char="Ĩ">Ĩ</button>
+          <button type="button" class="key" data-char="ĩ">ĩ</button>
+          <button type="button" class="key" data-char="Õ">Õ</button>
+          <button type="button" class="key" data-char="õ ">õ </button>
+          <button type="button" class="key" data-char="Ũ">Ũ</button>
+         <button type="button" class="key" data-char="ũ">ũ</button>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span id="outLabel" class="card-label">Dagaare</span>
+          <button id="listenOutBtn" class="icon" type="button" aria-label="Listen to translation">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+          </button>
+        </div>
+        <textarea id="outputText" placeholder="" readonly lang="dga" rows="4"></textarea>
+        <div class="card-foot">
+          <button id="clearBtn" class="clear" type="button">Clear</button>
+          <div class="foot-icons">
+            <button id="suggestBtn" class="icon" type="button" aria-label="Suggest a better translation" title="Suggest a better translation">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </button>
+            <button id="copyBtn" class="icon" type="button" aria-label="Copy translation" title="Copy">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+            </button>
+            <button id="expandBtn" class="icon" type="button" aria-label="Show full screen" title="Full screen">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>
+            </button>
+            <button id="shareBtn" class="icon" type="button" aria-label="Share translation" title="Share">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p class="note">Not checked by a native speaker yet. Sources and credits are in the More tab.</p>
+    </section>
+
+    <!-- ============ VOICE TAB ============ -->
+    <section id="tab-voice" class="tab">
+      <div class="panel">
+        <h2>Voice</h2>
+        <p class="muted">Choose the language you will speak, tap the microphone, and the translation will appear in the Text tab.</p>
+        <div class="seg" role="group" aria-label="Spoken language">
+          <button type="button" id="voiceEn" class="seg-btn active">I speak English</button>
+          <button type="button" id="voiceDga" class="seg-btn">I speak Dagaare</button>
+        </div>
+        <button id="micBtn" class="mic" type="button" aria-label="Start speaking">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg>
+        </button>
+        <p id="voiceStatus" class="muted">Tap the microphone to start.</p>
+      </div>
+    </section>
+
+    <!-- ============ MORE TAB ============ -->
+    <section id="tab-more" class="tab">
+      <div class="panel">
+        <h2>About this app</h2>
+        <p class="muted">Translations come from an AI model that has been fine-tuned on a small Dagaare dataset. They can be wrong, so please do not rely on them for anything important.</p>
+        <h2>Sources and credits</h2>
+        <p class="muted">Training data: Ali, Mark, Scott Grimm and Adams Bodomo (2021), <em>A Dictionary and Grammatical Sketch of Dagaare</em>, Language Science Press, licensed CC BY 4.0, cleaned and reformatted for this app. Translation model: NLLB-200 by Meta AI. Dagaare voice: MMS-TTS by Meta AI. English voice: your browser.</p>
+        <h2>Help improve it</h2>
+        <p class="muted">If a translation is wrong, translate something in the Text tab and press the pencil icon under the result to send a better version.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <button class="tab-btn active" data-tab="text" type="button">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg>
+      <span>Text</span>
+    </button>
+    <button class="tab-btn" data-tab="voice" type="button">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg>
+      <span>Voice</span>
+    </button>
+    <button class="tab-btn" data-tab="more" type="button">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Suggest modal -->
+  <dialog id="suggestModal">
+    <form method="dialog" id="suggestForm">
+      <h2>Suggest a Better Translation</h2>
+      <label>Original text
+        <textarea id="modalSource" readonly rows="2"></textarea>
+      </label>
+      <label>Current translation
+        <textarea id="modalCurrent" readonly rows="2"></textarea>
+      </label>
+      <label>Your suggested translation
+        <textarea id="modalSuggestion" rows="3" required placeholder="Type the correct translation..."></textarea>
+      </label>
+      <div class="modal-actions">
+        <button type="button" id="modalCancel" class="btn secondary">Cancel</button>
+        <button type="submit" class="btn primary">Submit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Full screen modal -->
+  <dialog id="fullModal" class="full">
+    <p id="fullText" lang="dga"></p>
+    <button type="button" id="fullClose" class="btn primary">Close</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
